@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Partner With Crown Roots Foundation | Pocono Youth Programs</title>
-    <meta name="description" content="Partner with Crown Roots Foundation to expand opportunity for Pocono Mountain youth. Campus visit sponsors, community partners, and corporate partners welcome. 501(c)(3), EIN: 41-5008417.">
+    <meta name="description" content="Partner with Crown Roots Foundation to expand opportunity for Pocono Mountain youth. Campus visit sponsors, Crown Hub sponsors, community partners, and corporate partners welcome. 501(c)(3), EIN: 41-5008417.">
     <link rel="canonical" href="https://crownroots.org/contact.html">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://crownroots.org/contact.html">
     <meta property="og:title" content="Partner With Crown Roots Foundation">
-    <meta property="og:description" content="Campus visit sponsors, community partners, and corporate partners: join Crown Roots Foundation in expanding opportunity for Pocono Mountain youth.">
+    <meta property="og:description" content="Campus visit sponsors, Crown Hub sponsors, community partners, and corporate partners: join Crown Roots Foundation in expanding opportunity for Pocono Mountain youth.">
     <meta property="og:site_name" content="Crown Roots Foundation">
     <meta name="twitter:card" content="summary_large_image">
     <script type="application/ld+json">
@@ -76,27 +76,33 @@
 
 <div class="section ghost-section">
     <h2 class="ghost-head reveal" style="--ghost-len:7">Partner</h2>
-    <p class="intro-text">Three ways to align with our mission. Every partnership directly funds academic support, campus visits, and college access information for Mountain youth who have no other pathway.</p>
+    <p class="intro-text">Four ways to align with our mission. Partners make it possible to take students to campuses, give families real college information, and keep the Pocono Scoreboard free for everyone.</p>
 
-    <div class="partner-tiers">
+    <div class="partner-tiers grid-two">
 
         <div class="partner-tier">
             <h3>Community Partner</h3>
             <p>Schools, community centers, churches, and educators: host Crown Roots college access sessions in your space. We work with the people who are already invested in youth success, giving them a structured program and shared resources to make it happen year-round.</p>
-            <a href="#inquiry" class="partner-tier-cta">Become a Community Partner &rarr;</a>
+            <a href="#inquiry" class="partner-tier-cta" data-interest="community-partner">Become a Community Partner &rarr;</a>
         </div>
 
         <div class="partner-tier featured">
             <span class="partner-tier-badge">Most Impactful</span>
             <h3>Campus Visit Sponsor</h3>
             <p>Help put students on a college campus. Right now families pay a $75 trip fee that covers transportation, and we&rsquo;re pursuing grants and sponsors to help eliminate that cost, family by family. Your investment goes toward trip costs and the academic support that comes with every visit. This is where dollars become directly visible in a kid&rsquo;s life.</p>
-            <a href="#inquiry" class="partner-tier-cta">Sponsor Campus Visits &rarr;</a>
+            <a href="#inquiry" class="partner-tier-cta" data-interest="campus-visit-sponsor">Sponsor Campus Visits &rarr;</a>
+        </div>
+
+        <div class="partner-tier" id="hub-sponsor">
+            <h3>Crown Hub Sponsor</h3>
+            <p>Help keep the Pocono Scoreboard free for every family and every school. Sponsors cover the cost of running <a href="crown-hub.html">the Crown Hub</a> and the time it takes to cover all seven Monroe County high schools. We thank sponsors by name and logo on the Hub. Sponsors are recognized, not advertised.</p>
+            <a href="#inquiry" class="partner-tier-cta" data-interest="crown-hub-sponsor">Sponsor the Crown Hub &rarr;</a>
         </div>
 
         <div class="partner-tier">
             <h3>Corporate Partner</h3>
             <p>Align your brand with a mission that closes the opportunity gap. Corporate partnerships fund the information and access infrastructure that gives Pocono families the tools to make informed college decisions, regardless of income or zip code.</p>
-            <a href="#inquiry" class="partner-tier-cta">Become a Corporate Partner &rarr;</a>
+            <a href="#inquiry" class="partner-tier-cta" data-interest="corporate-partner">Become a Corporate Partner &rarr;</a>
         </div>
 
     </div>
@@ -105,7 +111,7 @@
 <div class="section-alt ghost-section">
     <div class="section-inner">
         <h2 class="ghost-head ghost-right reveal" style="--ghost-len:5">Funds</h2>
-        <div class="card-grid">
+        <div class="card-grid grid-two">
             <div class="card">
                 <h3>Program Access</h3>
                 <p>Campus visit travel and program costs. Families currently pay a $75 trip fee, and partner support helps us work toward removing that cost for every family that needs it.</p>
@@ -117,6 +123,10 @@
             <div class="card">
                 <h3>Mentorship Infrastructure</h3>
                 <p>Streamlining coaching resources, admin best practices, and success pathways so organizations can focus on the kids. Coaches clinics, shared support, and spotlights of success across the mountain community.</p>
+            </div>
+            <div class="card">
+                <h3>The Crown Hub</h3>
+                <p>The tools and the time behind the Pocono Scoreboard: accurate scores, stories from all seven schools, and new sports added one at a time.</p>
             </div>
         </div>
     </div>
@@ -140,11 +150,13 @@
             <label for="interest">I&rsquo;m interested in&hellip;</label>
             <select id="interest" name="interest">
                 <option value="campus-visit-sponsor">Campus Visit Sponsorship</option>
+                <option value="crown-hub-sponsor">Crown Hub Sponsorship</option>
                 <option value="community-partner">Community Partnership</option>
                 <option value="corporate-partner">Corporate Partnership</option>
                 <option value="donation">Making a Donation</option>
                 <option value="board">Board Service</option>
                 <option value="volunteer">Volunteering</option>
+                <option value="crown-hub-correction">Crown Hub Score, Schedule, or Roster Correction</option>
                 <option value="general">General Information</option>
             </select>
 
@@ -173,6 +185,18 @@
 document.querySelector('.nav-toggle').addEventListener('click', function() {
     document.querySelector('.nav-links').classList.toggle('open');
 });
+
+// Choose the right topic in the form: from a card on this page, or from a link like contact.html?interest=crown-hub-sponsor#inquiry
+(function() {
+    var select = document.getElementById('interest');
+    function choose(value) {
+        if (Array.prototype.some.call(select.options, function(o) { return o.value === value; })) select.value = value;
+    }
+    choose(new URLSearchParams(location.search).get('interest'));
+    document.querySelectorAll('[data-interest]').forEach(function(link) {
+        link.addEventListener('click', function() { choose(link.dataset.interest); });
+    });
+})();
 
 var revealEls = document.querySelectorAll('.reveal');
 if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

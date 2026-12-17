@@ -965,6 +965,14 @@ img, svg { max-width: 100%; height: auto; }
 
 .partner-tier-cta:hover { text-decoration: underline; }
 
+/* Four cards in an even two-by-two */
+.partner-tiers.grid-two,
+.card-grid.grid-two { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 720px) {
+  .partner-tiers.grid-two,
+  .card-grid.grid-two { grid-template-columns: 1fr; }
+}
+
 /* Section divider */
 .section-divider {
   border: none;
@@ -1327,7 +1335,9 @@ img, svg { max-width: 100%; height: auto; }
 .program-tile-logo-fill { padding: 0; }
 .program-tile-logo-fill img { width: 100%; height: 100%; object-fit: cover; object-position: right center; }
 
-#united { scroll-margin-top: 90px; }
+.program-tile-logo-hub img { object-position: center; }
+
+#united, #crown-hub, #hub-sponsor { scroll-margin-top: 90px; }
 
 .program-tile-body {
   display: flex;
